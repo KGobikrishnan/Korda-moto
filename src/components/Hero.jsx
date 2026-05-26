@@ -30,7 +30,6 @@ export default function Hero({ onNavigate }) {
     }
   ];
 
-  // Auto slide ticker
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % slides.length);
@@ -89,11 +88,11 @@ export default function Hero({ onNavigate }) {
       {/* 2. Better By Design Pitch Block (White Theme) */}
       <section className="better-design-section">
         <div className="container design-grid">
-          <div className="design-left">
+          <div className="design-left reveal-item">
             <div className="hud-text">DESIGN PHILOSOPHY</div>
             <h2 className="design-title-h2">BETTER BY DESIGN!</h2>
           </div>
-          <div className="design-right">
+          <div className="design-right reveal-item delay-1">
             <p className="design-pitch-p">
               Each KORDA® product is designed with the rider in mind. Products are meticulously tailored to fit better and look better without compromising on safety. No awkward shapes. Pure technical performance.
             </p>
@@ -104,7 +103,7 @@ export default function Hero({ onNavigate }) {
       {/* 3. Real Category Matrix Grid */}
       <section className="category-matrix-section">
         <div className="container">
-          <div className="matrix-title-bar">
+          <div className="matrix-title-bar reveal-item">
             <div className="hud-text hud-text-red">GEAR CODES // CLASSIFICATION MATRIX</div>
             <h2 className="matrix-title">ARMORY MODULES</h2>
           </div>
@@ -114,7 +113,7 @@ export default function Hero({ onNavigate }) {
               <div 
                 key={i} 
                 onClick={() => onNavigate('#/gear')}
-                className="category-matrix-card glass-card"
+                className={`category-matrix-card glass-card reveal-item delay-${(i % 4) + 1}`}
               >
                 <div className="cat-matrix-label">{cat.label}</div>
                 <div className="cat-matrix-footer">
@@ -130,7 +129,7 @@ export default function Hero({ onNavigate }) {
       {/* 4. About Korda Segment (White / Light Theme) */}
       <section className="about-korda-section section-padding">
         <div className="container about-grid">
-          <div className="about-left-text">
+          <div className="about-left-text reveal-item">
             <div className="hud-text">TACTICAL OVERVIEW</div>
             <h2 className="section-title">ABOUT KORDA</h2>
             <p className="about-desc-p">
@@ -143,7 +142,7 @@ export default function Hero({ onNavigate }) {
               READ MORE STORIES
             </button>
           </div>
-          <div className="about-right-visual glass-card">
+          <div className="about-right-visual glass-card reveal-item delay-2">
             <div className="visual-image-overlay">
               <span className="hud-text hud-text-cyan">KORDA® HELMET CLOSEUP</span>
             </div>
@@ -159,7 +158,7 @@ export default function Hero({ onNavigate }) {
       {/* 5. Highlight Prom Promise and Top Items */}
       <section className="promise-highlights-section dark-panel section-padding">
         <div className="container">
-          <div className="promise-block">
+          <div className="promise-block reveal-item">
             <div className="hud-text hud-text-red">OUR PROMISE // MISSION STATEMENT</div>
             <h2 className="promise-title">THE KORDA® QUALITY OATH</h2>
             <p className="promise-text-p">
@@ -167,14 +166,14 @@ export default function Hero({ onNavigate }) {
             </p>
           </div>
 
-          <div className="top-products-title-bar">
+          <div className="top-products-title-bar reveal-item">
             <div className="hud-text hud-text-cyan">ACTIVE CATALOG // FEATURED RUN</div>
             <h3 className="featured-headline">TOP GEAR ARCHIVES</h3>
           </div>
 
           <div className="featured-products-grid">
             {/* Neo Helmet */}
-            <div className="featured-item-card glass">
+            <div className="featured-item-card glass reveal-item delay-1">
               <div className="item-image-wrapper">
                 <img 
                   src="https://www.kordamoto.com/wp-content/uploads/2025/06/NEO-7-2048x1152.jpg" 
@@ -193,7 +192,7 @@ export default function Hero({ onNavigate }) {
             </div>
 
             {/* Shockwave Helmets */}
-            <div className="featured-item-card glass">
+            <div className="featured-item-card glass reveal-item delay-2">
               <div className="item-image-wrapper">
                 <img 
                   src="https://www.kordamoto.com/wp-content/uploads/2025/06/Korda-Shockwave-helmet-21-2048x1152.jpg" 
@@ -212,7 +211,7 @@ export default function Hero({ onNavigate }) {
             </div>
 
             {/* Tourmaster Boot */}
-            <div className="featured-item-card glass">
+            <div className="featured-item-card glass reveal-item delay-3">
               <div className="item-image-wrapper">
                 <img 
                   src="https://www.kordamoto.com/wp-content/uploads/2022/12/Korda-tourance-bunny-helmet-4-2048x1463.jpg" 

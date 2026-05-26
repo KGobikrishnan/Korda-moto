@@ -24,7 +24,7 @@ export default function InteractiveExplorer() {
           <div className="explorer-grid">
             
             {/* Visual molecular viewport */}
-            <div className="sandbox-pane">
+            <div className="sandbox-pane reveal-item">
               <div className="hud-title-bar-dark">
                 <span className="hud-text hud-text-cyan">MOLECULAR_ACCELEROMETER.EXE</span>
                 <span className="blinking-dot" style={{ backgroundColor: kineticStatus.color, boxShadow: `0 0 10px ${kineticStatus.color}` }}></span>
@@ -80,7 +80,7 @@ export default function InteractiveExplorer() {
             </div>
 
             {/* Scientific Diagnostics log text */}
-            <div className="diagnostics-pane-dark">
+            <div className="diagnostics-pane-dark reveal-item delay-2">
               <div className="spec-header-dark">
                 <div className="hud-text">MOLECULAR MECHANICS</div>
                 <h3 className="spec-title-dark">CE LEVEL 2 SAFE-TECH® SCIENCE</h3>

@@ -7,6 +7,7 @@ import GearCatalog from './components/GearCatalog';
 import Story from './components/Story';
 import FitCalculator from './components/FitCalculator';
 import Contact from './components/Contact';
+import Lenis from 'lenis';
 
 function App() {
   const [currentHash, setCurrentHash] = useState(window.location.hash || '#/');
@@ -15,19 +16,71 @@ function App() {
   const [cartCount, setCartCount] = useState(0);
   const [favCount, setFavCount] = useState(0);
 
+  // 1. Initialize Lenis Smooth Scrolling
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // smooth springy easeOutExpo
+      smoothWheel: true,
+      wheelMultiplier: 1.1,
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
+
+  // 2. High-Performance Intersection Observer for Scroll-Reveal animations
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+          }
+        });
+      },
+      { threshold: 0.05, rootMargin: '0px 0px -40px 0px' } // reveal slightly before it fully rolls up
+    );
+
+    const observeItems = () => {
+      const revealableItems = document.querySelectorAll('.reveal-item');
+      revealableItems.forEach((item) => observer.observe(item));
+    };
+
+    // Observe immediately
+    observeItems();
+
+    // Staggered scan in case component renders asynchronously
+    const timeoutId = setTimeout(observeItems, 200);
+    const secondTimeoutId = setTimeout(observeItems, 600);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(timeoutId);
+      clearTimeout(secondTimeoutId);
+    };
+  }, [activeView]);
+
+  // Deep linked Hash Router
   useEffect(() => {
     const handleHashChange = () => {
       const newHash = window.location.hash || '#/';
       setCurrentHash(newHash);
 
-      // Trigger high-end fade-out and fade-in transition
       setIsTransitioning(true);
       setTimeout(() => {
         setActiveView(newHash);
         setIsTransitioning(false);
-        // instant scroll top on view swap
         window.scrollTo({ top: 0, behavior: 'instant' });
-      }, 200); // Fast snap-spring transition
+      }, 200); // Fast snap view swap
     };
 
     window.addEventListener('hashchange', handleHashChange);

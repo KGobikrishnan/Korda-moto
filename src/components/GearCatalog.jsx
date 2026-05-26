@@ -386,8 +386,8 @@ export default function GearCatalog({ onAddToCart, onAddToFavs }) {
 
         {/* Dynamic Products Grid */}
         <div className="products-grid">
-          {filteredProducts.map((p) => (
-            <div key={p.id} className="product-card-wrap glass-card animate-fade-in">
+          {filteredProducts.map((p, idx) => (
+            <div key={p.id} className={`product-card-wrap glass-card reveal-item delay-${(idx % 2) + 1}`}>
               <div className="product-badge-bar">
                 <span className="hud-text product-badge">{p.badge}</span>
                 <span className="product-rating">★ {p.rating}</span>

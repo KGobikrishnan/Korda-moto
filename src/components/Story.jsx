@@ -29,7 +29,7 @@ export default function Story({ onNavigate }) {
   const timeline = [
     {
       year: '2022',
-      title: 'CHENNAI ROOTS',
+      title: 'FOUNDING CHENNAI',
       desc: 'KORDA® was founded with a singular focus: to engineer premium protective gear designed to be easy to use and yet offer the highest levels of protection possible.'
     },
     {
@@ -56,7 +56,7 @@ export default function Story({ onNavigate }) {
         </div>
 
         <div className="narrative-grid">
-          <div className="narrative-text-box">
+          <div className="narrative-text-box reveal-item">
             <h3 className="narrative-subtitle">MOTORCYCLING IS A LIFESTYLE CHOICE</h3>
             <p className="narrative-p">
               At KORDA®, we believe motorcycling is not just a form of transportation—it’s an active lifestyle choice. Your protective gear should reflect that same passion, vibrant energy, and uncompromising safety.
@@ -66,7 +66,7 @@ export default function Story({ onNavigate }) {
             </p>
           </div>
 
-          <div className="timeline-panel glass">
+          <div className="timeline-panel glass reveal-item delay-1">
             <div className="hud-title-bar">
               <span>BRAND_MILESTONES.TXT</span>
             </div>
@@ -85,7 +85,7 @@ export default function Story({ onNavigate }) {
         </div>
 
         {/* 2. PHALANX Modular System Section (Dark Theme Accent Card) */}
-        <div className="dark-panel phalanx-card section-padding mt-60">
+        <div className="dark-panel phalanx-card section-padding mt-60 reveal-item">
           <div className="phalanx-header">
             <div className="hud-text hud-text-red">THE PHALANX™ MODULAR SYSTEM</div>
             <h2 className="phalanx-main-title">THE FREEDOM OF CHOICE™</h2>
@@ -171,7 +171,7 @@ export default function Story({ onNavigate }) {
 
           <div className="promises-grid">
             {promises.map((p, i) => (
-              <div key={i} className="glass-card promise-card">
+              <div key={i} className={`glass-card promise-card reveal-item delay-${(i % 4) + 1}`}>
                 <div className="promise-icon">{p.icon}</div>
                 <h4 className="promise-title">{p.title}</h4>
                 <p className="promise-desc">{p.desc}</p>

@@ -109,7 +109,7 @@ export default function FitCalculator() {
 
         <div className="fit-matrix-grid">
           {/* Sliders Input Panel */}
-          <div className="sliders-panel glass">
+          <div className="sliders-panel glass reveal-item">
             <div className="hud-title-bar">
               <span>ANATOMY_DIAGNOSTICS.LOG</span>
             </div>
@@ -187,7 +187,7 @@ export default function FitCalculator() {
           </div>
 
           {/* Sizing Outputs Panel */}
-          <div className="result-panel glass-card">
+          <div className="result-panel glass-card reveal-item delay-2">
             <div className="hud-corner top-left"></div>
             <div className="hud-corner top-right"></div>
             <div className="hud-corner bottom-left"></div>

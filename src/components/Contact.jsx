@@ -59,7 +59,7 @@ export default function Contact() {
 
         <div className="contact-grid">
           {/* Telemetry Contact Form */}
-          <div className="form-panel glass">
+          <div className="form-panel glass reveal-item">
             <div className="hud-title-bar">
               <span>ENCRYPTED_PILOT_TRANSMISSION.EXE</span>
               <span className="blinking-dot"></span>
@@ -164,7 +164,7 @@ export default function Contact() {
           </div>
 
           {/* Dealership & HQ Coordinates */}
-          <div className="dealers-panel glass">
+          <div className="dealers-panel glass reveal-item delay-2">
             <div className="hud-title-bar">
               <span>ACTIVE_DEALERS_REGISTRY.TXT</span>
             </div>
